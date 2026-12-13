@@ -501,3 +501,14 @@ input[type="range"]::-webkit-slider-thumb:active {
   }
 }
 
+
+
+/* Mobile performance and accessibility refinements */
+@media (hover: none), (pointer: coarse) {
+  .blob { animation: none; will-change: auto; }
+  .glass, .glass-elevated { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .blob, .gradient-text, .rotating-border::before, .shimmer::after { animation: none !important; will-change: auto; }
+}
