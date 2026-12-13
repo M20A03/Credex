@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo, useSyncExternalStore } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import Confetti from "react-confetti";
 import {
   PieChart,
@@ -23,13 +23,14 @@ import { useMounted } from "@/lib/use-mounted";
 
 const CHART_COLORS = ["#8B5CF6", "#3B82F6", "#06B6D4", "#10B981", "#F59E0B", "#EC4899", "#6366F1"];
 
+const serverDimensions = { width: 1200, height: 800 };
+let cachedDimensions = serverDimensions;
 function getWindowDimensionsSnapshot() {
-  return { width: window.innerWidth, height: window.innerHeight };
+  const { innerWidth: width, innerHeight: height } = window;
+  if (cachedDimensions.width !== width || cachedDimensions.height !== height) cachedDimensions = { width, height };
+  return cachedDimensions;
 }
-
-function getWindowDimensionsServerSnapshot() {
-  return { width: 1200, height: 800 };
-}
+function getWindowDimensionsServerSnapshot() { return serverDimensions; }
 
 function subscribeWindowResize(callback: () => void) {
   window.addEventListener("resize", callback);
@@ -40,6 +41,7 @@ export default function ResultsDashboard() {
   const { result, setStep, currency } = useAuditStore();
   const addToast = useToastStore((s) => s.addToast);
   const isMounted = useMounted();
+  const reduceMotion = useReducedMotion();
 
   const [activeFilter, setActiveFilter] = useState<"all" | "high" | "medium" | "optimal">("all");
   const [showLeadModal, setShowLeadModal] = useState(false);
@@ -219,12 +221,12 @@ Support: hello@credex.rocks
   return (
     <div style={{ maxWidth: 960, margin: "0 auto", width: "100%", paddingBottom: "60px" }}>
       {/* Confetti on positive savings */}
-      {isMounted && totalMonthlySavings > 0 && (
+      {isMounted && !reduceMotion && totalMonthlySavings > 0 && (
         <Confetti
           width={windowDimensions.width}
           height={windowDimensions.height}
           recycle={false}
-          numberOfPieces={160}
+          numberOfPieces={60}
           gravity={0.18}
         />
       )}
@@ -275,7 +277,7 @@ Support: hello@credex.rocks
           <span>✨</span> AUDIT COMPLETE
         </div>
 
-        <h1 style={{ fontSize: "clamp(1.5rem, 5.2vw, 3.2rem)", fontWeight: 900, lineHeight: 1.15, marginBottom: "8px" }}>
+        <h1 style={{ fontSize: "clamp(1.5rem, 5.2vw, 3.2rem)", fontWeight: 650, letterSpacing: "-0.045em", lineHeight: 1.1, marginBottom: "8px" }}>
           Potential Annual Savings:{" "}
           <span className="gradient-text-savings">{formatCurrencyShort(totalAnnualSavings, currency)}</span>
         </h1>
