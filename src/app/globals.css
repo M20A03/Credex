@@ -512,3 +512,10 @@ input[type="range"]::-webkit-slider-thumb:active {
   html { scroll-behavior: auto !important; }
   .blob, .gradient-text, .rotating-border::before, .shimmer::after { animation: none !important; will-change: auto; }
 }
+
+/* Precise financial interface motion rather than persistent visual noise. */
+@media(prefers-reduced-motion:no-preference){
+ .gradient-text-savings{animation:credex-value-enter .55s cubic-bezier(.2,.75,.25,1) both}
+ @keyframes credex-value-enter{from{opacity:.65;translate:0 8px}to{opacity:1;translate:0 0}}
+ @media(hover:hover) and (pointer:fine){.glass-elevated{transition:box-shadow .3s,border-color .3s}.rotating-border::before{animation-play-state:paused}.rotating-border:hover::before,.rotating-border:focus-within::before{animation-play-state:running}}
+}
