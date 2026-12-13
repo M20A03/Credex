@@ -84,6 +84,13 @@ function AuditApp() {
             }}
             role="button"
             tabIndex={0}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                setStep("form");
+                window.scrollTo({ top: 0, behavior: "auto" });
+              }
+            }}
             style={{ display: "flex", alignItems: "center", gap: "8px", flexShrink: 0, cursor: "pointer" }}
             aria-label="Return to spend audit form"
           >
@@ -139,7 +146,7 @@ function AuditApp() {
             }}
             className="md:flex"
           >
-            <span style={{ color: "var(--status-success)" }}>●</span> 500+ Indian Startups Audited
+            <span style={{ color: "var(--status-success)" }}>●</span> AI subscription cost analysis
           </div>
 
           {/* Controls: Currency + Theme */}
@@ -220,10 +227,10 @@ function AuditApp() {
               }}
             >
               <div style={{ background: "var(--bg-card)", padding: "4px 10px", borderRadius: "var(--radius-full)", border: "1px solid var(--border-subtle)" }}>
-                💰 Average Savings: <strong style={{ color: "var(--status-success)" }}>₹1.4L+ / yr</strong>
+                💰 Savings: <strong style={{ color: "var(--status-success)" }}>Scenario estimates</strong>
               </div>
               <div style={{ background: "var(--bg-card)", padding: "4px 10px", borderRadius: "var(--radius-full)", border: "1px solid var(--border-subtle)" }}>
-                ⚡ Audit Speed: <strong style={{ color: "var(--text-primary)" }}>&lt; 5 Seconds</strong>
+                ⚡ Audit: <strong style={{ color: "var(--text-primary)" }}>Interactive calculator</strong>
               </div>
               <div style={{ background: "var(--bg-card)", padding: "4px 10px", borderRadius: "var(--radius-full)", border: "1px solid var(--border-subtle)" }}>
                 🔒 Privacy: <strong style={{ color: "var(--text-primary)" }}>No Bank Login</strong>
